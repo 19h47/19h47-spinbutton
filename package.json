@@ -21,16 +21,18 @@
 	],
 	"main": "./dist/spinbutton.umd.cjs",
 	"module": "./dist/spinbutton.js",
+	"types": "./dist/index.d.ts",
 	"exports": {
 		".": {
+			"types": "./dist/index.d.ts",
 			"import": "./dist/spinbutton.js",
 			"require": "./dist/spinbutton.umd.cjs"
 		}
 	},
 	"scripts": {
-		"deploy": "pnpm test && pnpm login && pnpm run build && pnpm publish",
 		"dev": "vite",
-		"build": "pnpm test && vite build",
+		"build": "pnpm test && vite build && tsc",
+		"release": "pnpm build && pnpm publish",
 		"test": "vitest run"
 	},
 	"devDependencies": {

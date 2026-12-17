@@ -63,10 +63,10 @@ export default class Spinbutton {
 
 	private throttle: (() => void) | null = null;
 
-	constructor(el: HTMLElement, options = {} as Options) {
+	constructor(el: HTMLElement, options: Partial<Options> = {}) {
 		this.el = el;
 		// Merge default options with user-provided options, giving precedence to user-provided options.
-		this.options = { ...optionsDefault, ...options } as Options;
+		this.options = { ...optionsDefault, ...options };
 
 		this.$input = this.el.querySelector<HTMLInputElement>('input[type="text"]');
 		this.$increase = this.el.querySelector('.js-increase');

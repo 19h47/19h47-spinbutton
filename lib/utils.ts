@@ -52,7 +52,7 @@ const localeOf = (el: HTMLElement): string | undefined =>
 /**
  * Pick a word form with `Intl.PluralRules` for the given locale.
  */
-const setText = (now: number, forms?: Text, locale?: string): string => {
+const setText = (now: number, forms?: Text | null, locale?: string): string => {
 	if (!forms) {
 		return now.toString();
 	}
