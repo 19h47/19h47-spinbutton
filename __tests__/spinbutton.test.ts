@@ -137,6 +137,22 @@ describe('Spinbutton', () => {
 		expect(spinbutton.value.now).toBe(5); // Reset to the current value
 	});
 
+	it('should take a number typed in the input', () => {
+		const spinbutton = new Spinbutton(element);
+		spinbutton.init();
+		const input = element.querySelector('input') as HTMLInputElement;
+		input.value = '7';
+		input.dispatchEvent(new Event('input'));
+		expect(spinbutton.value.now).toBe(7);
+	});
+
+	it('should go to a minimum of 0 with Home', () => {
+		const spinbutton = new Spinbutton(element);
+		spinbutton.init();
+		element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home' }));
+		expect(spinbutton.value.now).toBe(0);
+	});
+
 	it('should handle empty input gracefully', () => {
 		const spinbutton = new Spinbutton(element);
 		spinbutton.init();

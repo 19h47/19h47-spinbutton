@@ -122,10 +122,10 @@ export default class Spinbutton {
 	}
 
 	handleInput = (event: Event) => {
-		const { target } = event;
-		const value = (target as HTMLInputElement).value;
+		const { value } = event.target as HTMLInputElement;
 
-		this.setValue(isNaN(Number(value)) ? parseInt(value, 10) : this.value.now);
+		// setValue keeps the current value when the input is not a number
+		this.setValue(parseInt(value, 10));
 	};
 
 	handleKeydown = (event: KeyboardEvent) => {
@@ -138,10 +138,10 @@ export default class Spinbutton {
 			ArrowLeft: () => this.setValue(this.value.now - this.options.step),
 			PageDown: () => this.setValue(this.value.now - this.options.step * 5),
 			PageUp: () => this.setValue(this.value.now + this.options.step * 5),
-			Home: () => this.value.min && this.setValue(this.value.min),
-			End: () => this.value.max && this.setValue(this.value.max),
-			Backspace: () => this.value.min && this.setValue(this.value.min),
-			Delete: () => this.value.min && this.setValue(this.value.min),
+			Home: () => this.value.min !== false && this.setValue(this.value.min),
+			End: () => this.value.max !== false && this.setValue(this.value.max),
+			Backspace: () => this.value.min !== false && this.setValue(this.value.min),
+			Delete: () => this.value.min !== false && this.setValue(this.value.min),
 			default: () => false,
 		};
 
