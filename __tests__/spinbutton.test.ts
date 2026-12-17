@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import Spinbutton from '../lib/index';
 
 describe('Spinbutton', () => {

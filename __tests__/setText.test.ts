@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { localeOf, setText } from '../lib/utils';
 
 describe('setText', () => {

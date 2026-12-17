@@ -1,11 +1,12 @@
+import { type Mock, beforeEach, describe, expect, it, vi } from 'vitest';
 import { throttle } from '../lib/utils';
 
 describe('throttle', () => {
-	let mockFunction: jest.Mock;
+	let mockFunction: Mock;
 	let throttledFunction: (...args: any[]) => void;
 
 	beforeEach(() => {
-		mockFunction = jest.fn();
+		mockFunction = vi.fn();
 		throttledFunction = throttle(mockFunction, 1000);
 	});
 
@@ -16,10 +17,10 @@ describe('throttle', () => {
 
 	it('should not call the function again until the limit has passed', () => {
 		throttledFunction();
-		jest.advanceTimersByTime(500);
+		vi.advanceTimersByTime(500);
 		throttledFunction();
 		expect(mockFunction).toHaveBeenCalledTimes(1);
-		jest.advanceTimersByTime(500);
+		vi.advanceTimersByTime(500);
 		throttledFunction();
 		expect(mockFunction).toHaveBeenCalledTimes(2);
 	});
@@ -29,10 +30,10 @@ describe('throttle', () => {
 			throttledFunction();
 		}
 		expect(mockFunction).toHaveBeenCalledTimes(1);
-		jest.advanceTimersByTime(1000);
+		vi.advanceTimersByTime(1000);
 		throttledFunction();
 		expect(mockFunction).toHaveBeenCalledTimes(2);
 	});
 });
 
-jest.useFakeTimers();
+vi.useFakeTimers();
