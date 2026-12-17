@@ -1,6 +1,12 @@
 {
 	"compilerOptions": {
-		"esModuleInterop": true,
-		"lib": ["ES2020", "DOM"]
-	}
+		"strict": true,
+		"lib": ["ESNext", "DOM", "DOM.Iterable"],
+		"declaration": true,
+		"declarationMap": true,
+		"emitDeclarationOnly": true,
+		"outDir": "./dist",
+		"rootDir": "./lib"
+	},
+	"include": ["lib/**/*.ts"]
 }
